@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Review from "../components/Review.astro";
+import { site, reviews, reviewsNote } from "../data/site";
+import { byCode } from "../lib/format";
+---
+
+<Base title="Reviews" description={`What customers say about ${site.name}.`}>
+  <PageHead title="Reviews" intro="Each review is tagged with the job we did, so you can see what it cost and how it went." />
+  <section class="wrap list" aria-label="Customer reviews">
+    <p class="sample muted">{reviewsNote}</p>
+    <div class="grid">
+      {reviews.map((r) => <Review review={r} service={byCode(r.service)?.name} />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list {
+    padding-bottom: 96px;
+  }
+  .sample {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .grid {
+    columns: 3 300px;
+    column-gap: 16px;
+  }
+  .grid > :global(*) {
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+</style>

@@ -1,0 +1,243 @@
+---
+// Sends to PUBLIC_FORM_ENDPOINT (Formspree, Basin, a Supabase function or similar).
+// With no endpoint set, sending opens the visitor's email app instead.
+// A service code in the address (/book?service=BR-02) ticks that service.
+import { site, services, bookOptions } from "../data/site";
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? "";
+const subject = `Service booking for ${site.name}`;
+const year = new Date().getFullYear();
+---
+
+<form
+  class="book-form"
+  method="post"
+  action={endpoint || `mailto:${site.email}`}
+  data-endpoint={endpoint}
+  data-email={site.email}
+  data-subject={subject}
+>
+  {
+    !endpoint && (
+      <p class="note" role="note">
+        This form isn't connected yet, so sending it opens your email app. You can also call{" "}
+        <a href={`tel:${site.phoneHref}`}>{site.phone}</a> or write to{" "}
+        <a href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}>{site.email}</a>.
+      </p>
+    )
+  }
+  <input type="hidden" name="_subject" value={subject} />
+
+  <fieldset>
+    <legend>You</legend>
+    <div class="row three">
+      <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
+      <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required /></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Vehicle</legend>
+    <div class="row four">
+      <label class="field"><span>Year</span><input name="year" inputmode="numeric" pattern="[0-9]{4}" placeholder={String(year - 8)} required /></label>
+      <label class="field"><span>Make</span><input name="make" placeholder="Honda" required /></label>
+      <label class="field"><span>Model</span><input name="model" placeholder="CR-V" required /></label>
+      <label class="field"><span>Mileage</span><input name="mileage" inputmode="numeric" placeholder="86,000" /></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>What it needs</legend>
+    <div class="services">
+      {
+        services.map((g) => (
+          <div class="svc-group">
+            <p class="svc-title">{g.name}</p>
+            {g.items.map((s) => (
+              <label class="check">
+                <input type="checkbox" name="services" value={`${s.code} ${s.name}`} data-code={s.code} />
+                <span>{s.name}</span>
+                <span class="code">{s.code}</span>
+              </label>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <label class="field">
+      <span>What you've noticed <span class="hint">(noises, warning lights, when it happens)</span></span>
+      <textarea name="concern" rows="4"></textarea>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Drop-off</legend>
+    <div class="row three">
+      <label class="field"><span>Preferred date</span><input name="date" type="date" required /></label>
+      <label class="field">
+        <span>Time</span>
+        <select name="time">{bookOptions.times.map((t) => <option>{t}</option>)}</select>
+      </label>
+      <label class="field">
+        <span>While we work</span>
+        <select name="wait">{bookOptions.waitOrLeave.map((t) => <option>{t}</option>)}</select>
+      </label>
+    </div>
+    <label class="check single">
+      <input type="checkbox" name="shuttle" value="yes" />
+      <span>I'd like a ride on the shuttle (within 5 miles, 8 am to 4 pm)</span>
+    </label>
+  </fieldset>
+
+  <div class="actions">
+    <button class="btn btn-primary" type="submit">Request this booking</button>
+    <p class="status" role="status" aria-live="polite"></p>
+  </div>
+  <p class="after muted">We confirm by phone or text within one working hour, with an estimate before any work starts.</p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("form.book-form").forEach((form) => {
+    const params = new URLSearchParams(window.location.search);
+    const wanted = params.get("service");
+    if (wanted) {
+      const box = form.querySelector<HTMLInputElement>(`input[data-code="${CSS.escape(wanted)}"]`);
+      if (box) box.checked = true;
+    }
+    // Earliest drop-off is tomorrow
+    const date = form.elements.namedItem("date") as HTMLInputElement;
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    date.min = tomorrow.toISOString().slice(0, 10);
+
+    const status = form.querySelector<HTMLElement>(".status")!;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const { endpoint, email, subject } = form.dataset;
+      const data = new FormData(form);
+
+      if (!endpoint) {
+        const lines: string[] = [];
+        for (const [key, value] of data.entries()) {
+          if (key.startsWith("_") || !String(value).trim()) continue;
+          lines.push(`${key}: ${value}`);
+        }
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject ?? "")}&body=${encodeURIComponent(lines.join("\n"))}`;
+        status.textContent = "Your email app should open with your booking filled in.";
+        return;
+      }
+
+      const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+      button.disabled = true;
+      status.textContent = "Sending";
+      try {
+        const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = "Thanks. We'll call or text to confirm within one working hour.";
+      } catch {
+        status.textContent = "";
+        status.append("Sorry, that didn't send. Please call us or email ");
+        const link = Object.assign(document.createElement("a"), { href: `mailto:${email}`, textContent: email });
+        status.append(link, ".");
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .book-form {
+    display: grid;
+    gap: 32px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 4vw, 40px);
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  legend {
+    font-size: 18px;
+    font-weight: 500;
+    padding: 0 0 12px;
+    margin-bottom: 4px;
+    width: 100%;
+    border-bottom: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    gap: 16px;
+  }
+  .row.three {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  .row.four {
+    grid-template-columns: 0.7fr 1fr 1fr 0.9fr;
+  }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px 24px;
+  }
+  .svc-title {
+    font-size: 14px;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .check {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    min-height: 36px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .check.single {
+    grid-template-columns: 20px 1fr;
+  }
+  .check input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+  .check .code {
+    font-size: 12px;
+  }
+  .note {
+    font-size: 14px;
+    color: var(--ink-2);
+    background: var(--raised);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+  }
+  .actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .status {
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .after {
+    font-size: 14px;
+    margin-top: -16px;
+  }
+  @media (max-width: 640px) {
+    .row.four {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,156 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import OpenNow from "../components/OpenNow.astro";
+import { site, team, hours, amenities } from "../data/site";
+import { clock } from "../lib/format";
+---
+
+<Base title="About and hours" description={`Who works at ${site.name}, opening hours, and how to find the shop.`}>
+  <PageHead
+    title="About and hours"
+    intro={`Walt Kessler opened the shop in ${site.founded} with two bays. There are ${site.bays} now and four of us, and the rule is still the same: you see the price and the worn part before anything gets replaced.`}
+  />
+
+  <section class="wrap team" aria-labelledby="team-title">
+    <h2 id="team-title" class="h2">Who you'll talk to</h2>
+    <ul>
+      {
+        team.map((p) => (
+          <li>
+            <span class="initials" aria-hidden="true">{p.name.split(" ").map((w) => w[0]).join("")}</span>
+            <div>
+              <h3>{p.name}</h3>
+              <p class="role">{p.role}</p>
+              <p>{p.note}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap where" aria-labelledby="where-title">
+    <div>
+      <h2 id="where-title" class="h2">Find us</h2>
+      <p class="addr">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</p>
+      <p><a class="mono" href={`tel:${site.phoneHref}`}>{site.phone}</a> &middot; <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <ul class="amenities">{amenities.map((a) => <li>{a}</li>)}</ul>
+    </div>
+    <div class="hours">
+      <OpenNow />
+      <table>
+        <caption class="sr">Opening hours</caption>
+        <tbody>
+          {
+            hours.map((h) => (
+              <tr>
+                <th scope="row">{h.label}</th>
+                <td class="mono">{h.open ? `${clock(h.open)} to ${clock(h.close)}` : "Closed"}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .team {
+    padding-bottom: 64px;
+  }
+  .team ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 48px;
+    margin-top: 24px;
+    border-top: 1px solid var(--line-strong);
+  }
+  .team li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .initials {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--raised);
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .role {
+    font-size: 14px;
+    color: var(--accent-ink);
+    margin-bottom: 4px;
+  }
+  .team p:not(.role) {
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+  .where {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    padding-block: 64px 96px;
+    border-top: 1px solid var(--line);
+  }
+  .addr {
+    margin-block: 16px 8px;
+    font-size: 17px;
+  }
+  .amenities {
+    margin-top: 24px;
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+  .hours {
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    align-self: start;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    font-weight: 400;
+  }
+  td {
+    text-align: right;
+    font-size: 14px;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  @media (max-width: 860px) {
+    .team ul,
+    .where {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

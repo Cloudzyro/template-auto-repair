@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { site, warranty } from "../data/site";
+---
+
+<Base title="Warranty" description={`${site.name} warranty: ${warranty.headline}.`}>
+  <PageHead title={warranty.headline} intro={warranty.summary} />
+
+  <section class="wrap terms" aria-label="Warranty terms">
+    <dl>
+      {
+        warranty.terms.map((t) => (
+          <div>
+            <dt>{t.title}</dt>
+            <dd>{t.body}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="note muted">{warranty.sampleNote}</p>
+    <p class="claim">
+      Something we fixed acting up? Call <a class="text-link mono" href={`tel:${site.phoneHref}`}>{site.phone}</a> with your invoice number.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .terms {
+    padding-bottom: 96px;
+    max-width: 880px;
+    margin-left: max(24px, calc((100% - var(--wrap)) / 2));
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    padding-block: 24px;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-weight: 500;
+  }
+  dd {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .note {
+    margin-top: 24px;
+    font-size: 13px;
+  }
+  .claim {
+    margin-top: 32px;
+    font-size: 17px;
+  }
+  @media (max-width: 640px) {
+    dl div {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .terms {
+      margin-inline: auto;
+    }
+  }
+</style>

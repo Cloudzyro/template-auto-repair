@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import BookForm from "../components/BookForm.astro";
+import OpenNow from "../components/OpenNow.astro";
+import { site, promises } from "../data/site";
+---
+
+<Base title="Book a service" description={`Book your car in at ${site.name}: pick the work, a drop-off date and whether you'll wait.`}>
+  <PageHead title="Book a service" intro="Tell us about the car and what it needs. We'll confirm a time and give you an estimate before any work starts." />
+
+  <div class="wrap layout">
+    <BookForm />
+    <aside>
+      <div class="card">
+        <h2>Rather talk to someone</h2>
+        <p><a class="mono phone" href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
+        <OpenNow />
+      </div>
+      <dl class="facts">
+        {
+          promises.map((p) => (
+            <div>
+              <dt>{p.title}</dt>
+              <dd>{p.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 32px;
+    align-items: start;
+    padding-bottom: 96px;
+  }
+  aside {
+    display: grid;
+    gap: 24px;
+    position: sticky;
+    top: 24px;
+  }
+  .card {
+    display: grid;
+    gap: 8px;
+    padding: 24px;
+    background: var(--ink);
+    color: #f3f4f5;
+    border-radius: var(--radius-lg);
+  }
+  .card h2 {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .card .phone {
+    font-size: 20px;
+    text-decoration: none;
+    color: #fff;
+  }
+  .card :global(.open-now) {
+    color: #c9ced3;
+  }
+  .facts div {
+    padding-block: 12px;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-weight: 500;
+    font-size: 15px;
+  }
+  dd {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  @media (max-width: 960px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    aside {
+      position: static;
+    }
+  }
+</style>

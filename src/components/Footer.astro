@@ -1,0 +1,110 @@
+---
+import Logo from "./Logo.astro";
+import { site, hours, nav } from "../data/site";
+import { clock } from "../lib/format";
+---
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="brand">
+      <Logo />
+      <p>Independent repair for most makes since {site.founded}. Written estimates, {site.bays} bays, one phone number.</p>
+    </div>
+    <div>
+      <h2>Shop</h2>
+      <p>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</p>
+      <p><a class="mono" href={`tel:${site.phoneHref}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <div>
+      <h2>Hours</h2>
+      <dl class="hours">
+        {
+          hours.map((h) => (
+            <div>
+              <dt>{h.label}</dt>
+              <dd class="mono">{h.open ? `${clock(h.open)} to ${clock(h.close)}` : "Closed"}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/book">Book a service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>&copy; {new Date().getFullYear()} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: #c9ced3;
+    padding-top: 64px;
+    font-size: 14px;
+  }
+  .site-footer :global(.logo) {
+    color: #f3f4f5;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.2fr 0.8fr;
+    gap: 32px;
+  }
+  .brand p {
+    margin-top: 16px;
+    max-width: 18rem;
+  }
+  h2 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #f3f4f5;
+    margin-bottom: 12px;
+  }
+  p + p {
+    margin-top: 12px;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  ul {
+    display: grid;
+    gap: 8px;
+  }
+  .hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 2px;
+  }
+  .hours dd {
+    margin: 0;
+    font-size: 13px;
+  }
+  .legal {
+    margin-top: 48px;
+    padding-block: 24px;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    color: #9aa1a8;
+    font-size: 13px;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

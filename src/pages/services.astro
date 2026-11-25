@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import ServiceGroup from "../components/ServiceGroup.astro";
+import { site, services } from "../data/site";
+---
+
+<Base
+  title="Services and prices"
+  description={`Price ranges for brakes, oil and fluids, tires, diagnostics, AC, suspension and electrical work at ${site.name}.`}
+>
+  <PageHead
+    title="Services and prices"
+    intro={`Most jobs land inside these ranges, parts and labor included. We confirm a written price before starting, and labor is $${site.laborRate} an hour for anything not listed.`}
+  >
+    <nav class="jump" aria-label="Service groups">
+      {services.map((g) => <a href={`#${g.id}`}>{g.name}</a>)}
+    </nav>
+  </PageHead>
+
+  <div class="wrap groups">
+    {services.map((g) => <ServiceGroup group={g} />)}
+  </div>
+
+  <section class="wrap closing">
+    <p>Don't see the job? Describe it on the booking form or call <a class="text-link mono" href={`tel:${site.phoneHref}`}>{site.phone}</a> and we'll price it.</p>
+    <a class="btn btn-primary" href="/book">Book a service</a>
+  </section>
+</Base>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .jump a {
+    padding: 6px 12px;
+    font-size: 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--ink-2);
+    background: var(--card);
+    transition: color 150ms var(--ease), border-color 150ms var(--ease);
+  }
+  .jump a:hover {
+    color: var(--ink);
+    border-color: var(--ink-3);
+  }
+  .groups {
+    padding-bottom: 32px;
+  }
+  .closing {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-block: 32px 96px;
+    border-top: 1px solid var(--line);
+  }
+  .closing p {
+    max-width: 40rem;
+    color: var(--ink-2);
+  }
+</style>

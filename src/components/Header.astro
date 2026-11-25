@@ -1,0 +1,166 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { site, nav } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <Logo />
+    <nav aria-label="Main">
+      <ul class="links">
+        {
+          nav.map((n) => (
+            <li>
+              <a href={n.href} aria-current={path === n.href ? "page" : undefined}>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="right">
+      <a class="phone mono" href={`tel:${site.phoneHref}`}>
+        <Icon name="phone" size={16} />
+        {site.phone}
+      </a>
+      <a class="btn btn-primary btn-sm" href="/book">Book a service</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        <Icon name="menu" />
+        <span class="sr">Menu</span>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile" aria-label="Main" hidden>
+    <ul class="wrap">
+      {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      <li><a href="/book">Book a service</a></li>
+      <li><a href={`tel:${site.phoneHref}`}>Call {site.phone}</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".menu-btn");
+  const panel = document.getElementById("mobile-nav");
+  btn?.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    if (panel) panel.hidden = open;
+  });
+</script>
+
+<style>
+  .site-header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    z-index: 10;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    min-height: 64px;
+  }
+  nav {
+    margin-left: auto;
+  }
+  .links {
+    display: flex;
+    gap: 4px;
+  }
+  .links a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 150ms var(--ease), background-color 150ms var(--ease);
+  }
+  .links a:hover {
+    color: var(--ink);
+  }
+  .links a[aria-current="page"] {
+    color: var(--ink);
+    background: var(--raised);
+  }
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .phone :global(svg) {
+    color: var(--ink-3);
+  }
+  .menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--card);
+    cursor: pointer;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .mobile {
+    border-top: 1px solid var(--line);
+    background: var(--card);
+  }
+  .mobile ul {
+    display: grid;
+    padding-block: 8px 16px;
+  }
+  .mobile a {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+  @media (max-width: 1080px) {
+    .phone {
+      display: none;
+    }
+  }
+  @media (max-width: 880px) {
+    nav:not(.mobile) {
+      display: none;
+    }
+    .right {
+      margin-left: auto;
+    }
+    .menu-btn {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 881px) {
+    .mobile {
+      display: none;
+    }
+  }
+  @media (max-width: 400px) {
+    .right .btn {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+interface Props {
+  review: { name: string; vehicle: string; service: string; date: string; text: string };
+  service?: string;
+}
+const { review, service } = Astro.props;
+---
+
+<figure class="review">
+  <blockquote>
+    <p>{review.text}</p>
+  </blockquote>
+  <figcaption>
+    <span class="who">{review.name}, {review.vehicle}</span>
+    <span class="meta"><span class="code">{review.service}</span> {service} &middot; {review.date}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .review {
+    display: grid;
+    gap: 16px;
+    align-content: space-between;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  blockquote {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  figcaption {
+    display: grid;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .who {
+    font-weight: 500;
+  }
+  .meta {
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+</style>
