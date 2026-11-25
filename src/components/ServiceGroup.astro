@@ -124,11 +124,14 @@ const { group } = Astro.props;
   }
   .book {
     font-size: 14px;
-    color: var(--accent-ink);
+    color: var(--ink-2);
     text-underline-offset: 3px;
+    text-decoration-color: var(--line-strong);
+    transition: color 150ms var(--ease), text-decoration-color 150ms var(--ease);
   }
   .book:hover {
-    color: var(--ink);
+    color: var(--accent-ink);
+    text-decoration-color: currentColor;
   }
   .sr {
     position: absolute;
