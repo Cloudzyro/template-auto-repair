@@ -4,10 +4,10 @@ import PageHead from "../components/PageHead.astro";
 import { site, warranty } from "../data/site";
 ---
 
-<Base title="Warranty" description={`${site.name} warranty: ${warranty.headline}.`}>
+<Base title="Guarantee" description={`${site.name} guarantee: ${warranty.headline}.`}>
   <PageHead title={warranty.headline} intro={warranty.summary} />
 
-  <section class="wrap terms" aria-label="Warranty terms">
+  <section class="wrap terms" aria-label="Guarantee terms">
     <dl>
       {
         warranty.terms.map((t) => (

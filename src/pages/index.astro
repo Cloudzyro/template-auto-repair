@@ -14,10 +14,10 @@ const homeReviews = reviews.slice(0, 3);
 <Base>
   <section class="hero wrap">
     <div class="copy">
-      <h1 class="title">Car repairs priced in writing before we pick up a wrench</h1>
+      <h1 class="title">Car repairs priced in writing before we pick up a spanner</h1>
       <p class="lede">
-        An independent shop in {site.address.city} for brakes, diagnostics, AC, tires and maintenance on most makes. You get
-        an estimate, photos of what's worn, and two years of warranty on parts and labor.
+        An independent garage in {site.address.city} for servicing, MOTs, brakes, diagnostics and tyres on most makes. You get
+        a written price, photos of what's worn, and a 12-month guarantee on parts and labour.
       </p>
       <OpenNow />
       <div class="actions">
@@ -48,7 +48,7 @@ const homeReviews = reviews.slice(0, 3);
     <div class="section-head">
       <div>
         <h2 id="prices-title" class="h2">What most jobs cost</h2>
-        <p class="sub muted">Labor is ${site.laborRate} an hour. Diagnostics are ${site.diagnosticFee}, taken off the repair if you go ahead.</p>
+        <p class="sub muted">Labour is £{site.laborRate} an hour and diagnostics £{site.diagnosticFee}, taken off the repair if you go ahead. Prices include VAT.</p>
       </div>
       <a class="text-link" href="/services">All services and prices</a>
     </div>
@@ -73,7 +73,7 @@ const homeReviews = reviews.slice(0, 3);
       <h2 id="warranty-title" class="h2">{warranty.headline}</h2>
       <div>
         <p>{warranty.summary}</p>
-        <a class="text-link" href="/warranty">What the warranty covers</a>
+        <a class="text-link" href="/warranty">What the guarantee covers</a>
       </div>
     </div>
   </section>
@@ -93,7 +93,7 @@ const homeReviews = reviews.slice(0, 3);
     <div>
       <h2 id="visit-title" class="h2">Drop it off</h2>
       <p class="addr">
-        {site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}
+        {site.address.street}<br />{site.address.city} {site.address.postal}
       </p>
       <p><a class="mono phone" href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
       <ul class="amenities">

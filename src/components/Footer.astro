@@ -8,11 +8,11 @@ import { clock } from "../lib/format";
   <div class="wrap grid">
     <div class="brand">
       <Logo />
-      <p>Independent repair for most makes since {site.founded}. Written estimates, {site.bays} bays, one phone number.</p>
+      <p>Independent repair for most makes since {site.founded}. Written prices, {site.bays} bays, one phone number.</p>
     </div>
     <div>
-      <h2>Shop</h2>
-      <p>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</p>
+      <h2>Garage</h2>
+      <p>{site.address.street}<br />{site.address.city} {site.address.postal}</p>
       <p><a class="mono" href={`tel:${site.phoneHref}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
     <div>

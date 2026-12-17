@@ -1,14 +1,14 @@
 ---
-// The estimate ticket in the home page hero, drawn in HTML from sampleTicket.
+// The job card in the home page hero, drawn in HTML from sampleTicket.
 import { site, sampleTicket as t } from "../data/site";
 ---
 
-<figure class="ticket" aria-label="A sample work order from the shop">
+<figure class="ticket" aria-label="A sample job card from the garage">
   <div class="sheet">
     <header class="top">
       <div>
         <p class="shop">{site.name}</p>
-        <p class="addr">{site.address.street}, {site.address.city}, {site.address.region}</p>
+        <p class="addr">{site.address.street}, {site.address.city} {site.address.postal}</p>
       </div>
       <div class="no">
         <p class="mono">{t.number}</p>
@@ -18,7 +18,7 @@ import { site, sampleTicket as t } from "../data/site";
     <dl class="vehicle">
       <div><dt>Vehicle</dt><dd>{t.vehicle}</dd></div>
       <div><dt>Mileage</dt><dd class="mono">{t.mileage}</dd></div>
-      <div class="wide"><dt>VIN</dt><dd class="mono">{t.vin}</dd></div>
+      <div class="wide"><dt>Registration</dt><dd class="mono">{t.vin}</dd></div>
       <div class="wide"><dt>Customer concern</dt><dd>{t.concern}</dd></div>
     </dl>
     <table>
@@ -37,7 +37,7 @@ import { site, sampleTicket as t } from "../data/site";
         }
       </tbody>
       <tfoot>
-        <tr><th scope="row" colspan="2">Estimate total, parts and labor</th><td class="r mono total">{t.total}</td></tr>
+        <tr><th scope="row" colspan="2">Total, parts and labour, VAT included</th><td class="r mono total">{t.total}</td></tr>
       </tfoot>
     </table>
     <footer class="sign">
@@ -45,7 +45,7 @@ import { site, sampleTicket as t } from "../data/site";
       <p class="tech">Technician <span class="signature">{t.tech}</span></p>
     </footer>
   </div>
-  <figcaption class="muted">Sample estimate. Every job starts with one of these.</figcaption>
+  <figcaption class="muted">Sample job card. Every job starts with one of these.</figcaption>
 </figure>
 
 <style>

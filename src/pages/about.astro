@@ -6,10 +6,10 @@ import { site, team, hours, amenities } from "../data/site";
 import { clock } from "../lib/format";
 ---
 
-<Base title="About and hours" description={`Who works at ${site.name}, opening hours, and how to find the shop.`}>
+<Base title="About and hours" description={`Who works at ${site.name}, opening hours, and how to find the garage.`}>
   <PageHead
     title="About and hours"
-    intro={`Walt Kessler opened the shop in ${site.founded} with two bays. There are ${site.bays} now and four of us, and the rule is still the same: you see the price and the worn part before anything gets replaced.`}
+    intro={`Graham Ackroyd opened the garage in ${site.founded} with two bays. There are ${site.bays} now and four of us, and the rule is still the same: you see the price and the worn part before anything gets replaced.`}
   />
 
   <section class="wrap team" aria-labelledby="team-title">
@@ -33,7 +33,7 @@ import { clock } from "../lib/format";
   <section class="wrap where" aria-labelledby="where-title">
     <div>
       <h2 id="where-title" class="h2">Find us</h2>
-      <p class="addr">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</p>
+      <p class="addr">{site.address.street}<br />{site.address.city} {site.address.postal}</p>
       <p><a class="mono" href={`tel:${site.phoneHref}`}>{site.phone}</a> &middot; <a href={`mailto:${site.email}`}>{site.email}</a></p>
       <ul class="amenities">{amenities.map((a) => <li>{a}</li>)}</ul>
     </div>

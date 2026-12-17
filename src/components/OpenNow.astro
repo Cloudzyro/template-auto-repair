@@ -1,5 +1,5 @@
 ---
-// "Open now until 6 pm" or "Closed, opens Monday at 7:30 am", worked out in the
+// "Open now until 6pm" or "Closed, opens Monday at 7.30am", worked out in the
 // visitor's browser from the hours and time zone in src/data/site.ts.
 import { site, hours } from "../data/site";
 import { clock } from "../lib/format";
@@ -17,7 +17,7 @@ const fallback = `${clock(hours[0].open)} to ${clock(hours[0].close)} weekdays`;
   const clock = (t: string) => {
     const [h, m] = t.split(":").map(Number);
     const hour = h % 12 === 0 ? 12 : h % 12;
-    return `${hour}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h >= 12 ? "pm" : "am"}`;
+    return `${hour}${m ? `.${String(m).padStart(2, "0")}` : ""}${h >= 12 ? "pm" : "am"}`;
   };
   const mins = (t: string) => {
     const [h, m] = t.split(":").map(Number);
@@ -25,7 +25,7 @@ const fallback = `${clock(hours[0].open)} to ${clock(hours[0].close)} weekdays`;
   };
   document.querySelectorAll<HTMLElement>(".open-now").forEach((el) => {
     const hours: Day[] = JSON.parse(el.dataset.hours ?? "[]");
-    const parts = new Intl.DateTimeFormat("en-US", {
+    const parts = new Intl.DateTimeFormat("en-GB", {
       timeZone: el.dataset.tz,
       weekday: "short",
       hour: "2-digit",

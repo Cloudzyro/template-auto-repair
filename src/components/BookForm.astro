@@ -41,8 +41,8 @@ const year = new Date().getFullYear();
     <legend>Vehicle</legend>
     <div class="row four">
       <label class="field"><span>Year</span><input name="year" inputmode="numeric" pattern="[0-9]{4}" placeholder={String(year - 8)} required /></label>
-      <label class="field"><span>Make</span><input name="make" placeholder="Honda" required /></label>
-      <label class="field"><span>Model</span><input name="model" placeholder="CR-V" required /></label>
+      <label class="field"><span>Make</span><input name="make" placeholder="Ford" required /></label>
+      <label class="field"><span>Model</span><input name="model" placeholder="Focus" required /></label>
       <label class="field"><span>Mileage</span><input name="mileage" inputmode="numeric" placeholder="86,000" /></label>
     </div>
   </fieldset>
@@ -86,7 +86,7 @@ const year = new Date().getFullYear();
     </div>
     <label class="check single">
       <input type="checkbox" name="shuttle" value="yes" />
-      <span>I'd like a ride on the shuttle (within 5 miles, 8 am to 4 pm)</span>
+      <span>I'd like a lift (within 3 miles, 8am to 4pm)</span>
     </label>
   </fieldset>
 
@@ -94,7 +94,7 @@ const year = new Date().getFullYear();
     <button class="btn btn-primary" type="submit">Request this booking</button>
     <p class="status" role="status" aria-live="polite"></p>
   </div>
-  <p class="after muted">We confirm by phone or text within one working hour, with an estimate before any work starts.</p>
+  <p class="after muted">We confirm by phone or text within one working hour, with a written price before any work starts.</p>
 </form>
 
 <script>

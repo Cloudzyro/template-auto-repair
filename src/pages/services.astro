@@ -7,11 +7,11 @@ import { site, services } from "../data/site";
 
 <Base
   title="Services and prices"
-  description={`Price ranges for brakes, oil and fluids, tires, diagnostics, AC, suspension and electrical work at ${site.name}.`}
+  description={`Price ranges for brakes, servicing and MOTs, tyres, diagnostics, air conditioning, suspension and electrical work at ${site.name}.`}
 >
   <PageHead
     title="Services and prices"
-    intro={`Most jobs land inside these ranges, parts and labor included. We confirm a written price before starting, and labor is $${site.laborRate} an hour for anything not listed.`}
+    intro={`Most jobs land inside these ranges, parts, labour and VAT included. We confirm a written price before starting, and labour is £${site.laborRate} an hour for anything not listed.`}
   >
     <nav class="jump" aria-label="Service groups">
       {services.map((g) => <a href={`#${g.id}`}>{g.name}</a>)}
